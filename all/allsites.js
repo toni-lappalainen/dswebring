@@ -68,6 +68,10 @@ export const members = [
     url: 'https://talismaani.neocities.org/',
   },
   {
+    name: 'nest',
+    url: 'https://iki.fi/atolonen/nest',
+  },
+  {
     name: 'localhost',
     url: 'localhost',
   },

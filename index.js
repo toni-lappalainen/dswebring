@@ -14,9 +14,9 @@ const getCurrentURL = () => {
   return window.location.href;
 };
 
-const getRandom = (host) => {
+const getRandom = (currentMember) => {
   const otherMembers = filteredMembers.filter(
-    (member) => !isSameDomain(member.url, host)
+    (member) => member !== currentMember
   );
 
   if (otherMembers.length === 0) {
@@ -42,27 +42,19 @@ const getPrevious = (currentMember) => {
     : '#';
 };
 
-const isSameDomain = (url1, url2) => {
-  const domain1 = url1;
-  const domain2 = getDomain(url2);
-  return domain2.includes(domain1);
-};
+// Prefer the host-name attribute: it works even when a member's listed URL
+// redirects elsewhere. Fall back to URL matching for sites with a stale or
+// missing host-name.
+const findCurrentMember = (hostName) => {
+  const byName = hostName && members.find((member) => member.name === hostName);
+  if (byName) return byName;
 
-const getDomain = (url) => {
-  const domainRegex = /^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:\/\n]+)/im;
-  const matches = url.match(domainRegex);
-
-  if (matches && matches.length >= 2) {
-    return matches[1];
-  }
-
-  return null;
-};
-
-export const getSite = (arg) => {
   const host = getCurrentURL();
-  const action = arg;
-  const currentMember = members.find((member) => host.includes(member.url));
+  return members.find((member) => host.includes(member.url));
+};
+
+export const getSite = (action, hostName) => {
+  const currentMember = findCurrentMember(hostName);
 
   let redirUrl = '#';
   if (!currentMember) {
@@ -70,7 +62,7 @@ export const getSite = (arg) => {
   }
 
   if (action === 'random') {
-    redirUrl = getRandom(host);
+    redirUrl = getRandom(currentMember);
   } else if (action === 'next') {
     redirUrl = getNext(currentMember);
   } else if (action === 'previous') {
@@ -107,10 +99,11 @@ export class WebringBanner extends LitElement {
     title = this.getAttribute('title') || 'Member of the Dungeon Synth Webring';
     target = '_self';
 
+    const hostName = this.getAttribute('host-name');
     links = {
-      prev: getSite('previous'),
-      random: getSite('random'),
-      next: getSite('next'),
+      prev: getSite('previous', hostName),
+      random: getSite('random', hostName),
+      next: getSite('next', hostName),
     };
 
     if (

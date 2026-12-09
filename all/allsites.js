@@ -64,6 +64,10 @@ export const members = [
     url: 'https://dungeonsynthevents.neocities.org/',
   },
   {
+    name: 'talismaani.neocities',
+    url: 'https://talismaani.neocities.org/',
+  },
+  {
     name: 'localhost',
     url: 'localhost',
   },

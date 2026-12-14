@@ -72,6 +72,10 @@ export const members = [
     url: 'https://iki.fi/atolonen/nest',
   },
   {
+    name: 'talvisynth',
+    url: 'https://talvisynth.neocities.org/',
+  },
+  {
     name: 'localhost',
     url: 'localhost',
   },

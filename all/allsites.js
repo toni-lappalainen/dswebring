@@ -9,10 +9,12 @@ export const members = [
     url: 'https://thedungeonmusicshoppe.com/',
   },
   */
+  /*
   {
     name: 'thewillowtea.neocities',
     url: 'http://thewillowtea.neocities.org/',
   },
+  */
   {
     name: 'hjartans.neocities',
     url: 'https://hjartans.neocities.org/',
@@ -74,6 +76,10 @@ export const members = [
   {
     name: 'talvisynth',
     url: 'https://talvisynth.neocities.org/',
+  },
+  {
+    name: 'morgenydylwythendeg',
+    url: 'https://morgenydylwythendeg.neocities.org/',
   },
   {
     name: 'localhost',
